@@ -1,0 +1,1049 @@
+{
+  "name": "Smart Tourism & Travel Planning Platform",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "register",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "619672e3-ae26-45a2-9588-ca617a0758ad",
+      "name": "Webhook",
+      "webhookId": "e9a83693-5a48-452e-b3f4-cf89f989f2e7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa38603e-a17c-4512-9e43-1296b66db9df",
+              "name": "Name",
+              "value": "= {{$json.name}}",
+              "type": "string"
+            },
+            {
+              "id": "cda6324f-623e-4119-9bc9-f0f074ca42ca",
+              "name": "Budget",
+              "value": "={{$json.budget}}",
+              "type": "number"
+            },
+            {
+              "id": "e4fd1152-3a97-4573-a5c1-76f36f99632a",
+              "name": "Interest",
+              "value": "={{$json.interest}}",
+              "type": "string"
+            },
+            {
+              "id": "927ab593-017e-4bcf-943f-ee8762d7a8cf",
+              "name": "",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "b4ce358e-0872-4837-8909-827eff411bb1",
+              "name": "Travel Date",
+              "value": "={{$json.date}}",
+              "type": "number"
+            },
+            {
+              "id": "64eb2606-e91c-4bf2-b26b-727e7773bf37",
+              "name": "Days",
+              "value": "= {{$json.days}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2c758177-4ea5-4cd7-a9e9-c276c3a1121d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4",
+          "mode": "list",
+          "cachedResultName": "TravelCustomers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Interest",
+              "displayName": "Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Travel Date",
+              "displayName": "Travel Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days",
+              "displayName": "Days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Destination",
+              "displayName": "Destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "a0d1c87f-c041-424e-8de1-621da971c90e",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vMxC3qUPTrQlGI3k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json.email}}",
+        "subject": "Travel Registration Successful",
+        "message": "=Hello {{$json.Name}}  Thank you for registering.  Your travel request has been received.  We will prepare your travel plan shortly.  Thank you.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "f325319a-9051-4e4c-9bf3-a50a483d8ab8",
+      "name": "Send a message",
+      "webhookId": "0bcf765b-434f-436d-af05-916909d6dff8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FvchTeNZGTPdfCTg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Registration Successful",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        0
+      ],
+      "id": "680cada1-79d0-4af5-80c1-35f8e13fd522",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        208
+      ],
+      "id": "29396f18-497f-42fb-aeb5-90f2336722c9",
+      "name": "Webhook1",
+      "webhookId": "d8d16734-2abb-4d2b-8176-696f082754dc"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4",
+          "mode": "list",
+          "cachedResultName": "TravelCustomers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        208
+      ],
+      "id": "f4c00383-e0bd-4a60-95cf-6d88005952f1",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vMxC3qUPTrQlGI3k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are a travel expert.\n\nCustomer Budget:\n\n{{$json.Budget}}\n\nInterest:\n\n{{$json.Interest}}\n\nTravel Days:\n\n{{$json.Days}}\n\nRecommend ONE destination.\n\nReturn\n\nDestination\n\nEstimated Budget\n\nTop 3 Attractions\n\nTravel Tips"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        432,
+        208
+      ],
+      "id": "bd74e619-c163-4872-a513-0d5d4e09cb21",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://openweathermap.org/",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "=q",
+              "value": "{{Destination}} "
+            },
+            {
+              "name": "App ID",
+              "value": "127204a8211503f35e0cff1479098c1e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        784,
+        208
+      ],
+      "id": "d84cc89c-c769-40a0-be47-812c4c440412",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sendTo": "{{json.email",
+        "subject": "Your Recommended Destination",
+        "emailType": "text",
+        "message": "Hello,  Your travel recommendation has been generated successfully.  Please check the workflow output for the recommended destination.  Thank you.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        208
+      ],
+      "id": "0fc5aea1-d1ae-4a57-93c2-30c74fb8595d",
+      "name": "Send a message1",
+      "webhookId": "6d9d098d-3bae-4ea5-89ee-d0ba76d28ca6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FvchTeNZGTPdfCTg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Destination Recommendation Sent",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        208
+      ],
+      "id": "c08f3660-bb14-4be6-84bf-9ee3dbe2764b",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "booking",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        416
+      ],
+      "id": "b400da6c-c9ad-4149-81ba-b46507f87011",
+      "name": "Webhook2",
+      "webhookId": "f96df04e-bb6a-49d0-aa07-4629c885acf6"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "tamanna6283@gmail.com",
+          "mode": "list",
+          "cachedResultName": "tamanna6283@gmail.com"
+        },
+        "start": "= {{$json.travel_date}}",
+        "end": "={{$json.travel_date}}",
+        "additionalFields": {
+          "summary": "Trip to {{$node[\"OpenAI\"].json[\"destination\"]}}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        416
+      ],
+      "id": "fb2d9b3a-6199-4c27-be93-3605dffdc3d7",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "OAuxHbxCCxMjMVIH",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Create a simple travel itinerary.\n\nDestination:\n\n{{$json.destination}}\n\nDays:\n\n{{$json.days}}\n\nInclude\n\nMorning\n\nAfternoon\n\nEvening\n\nHotel Check-in\n\nReturn only Day-wise itinerary."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        416
+      ],
+      "id": "fd13560a-2b0f-4fad-bae0-c1ba957fb480",
+      "name": "OPEN AI",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4",
+          "mode": "list",
+          "cachedResultName": "TravelCustomers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{$json.name}}",
+            "Budget": "={{$json.Budget}}",
+            "Interest": "={{$json.Interest}}",
+            "Travel Date": "={{$json[\"Travel Date\"]}}",
+            "Days": "={{$json.Days}}",
+            "Destination": "={{$json.destination}} (or the destination from OpenAI)",
+            "itinerary": "{{$node[\"OpenAI\"].json[\"output\"]}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Interest",
+              "displayName": "Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Travel Date",
+              "displayName": "Travel Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Days",
+              "displayName": "Days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Destination",
+              "displayName": "Destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "itinerary",
+              "displayName": "itinerary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        416
+      ],
+      "id": "70ea6314-1a01-4db8-998e-28949441bc23",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vMxC3qUPTrQlGI3k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "{{json.email",
+        "subject": "=Trip Confirmation - {{$json.destination}}",
+        "emailType": "text",
+        "message": " Hello {{$json.Name}},  Your trip to {{$json.destination}} has been booked successfully.  Your itinerary has been generated.  Your calendar has been updated.  Enjoy your trip!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        416
+      ],
+      "id": "1cd160d7-c995-4483-a3de-1114a68607af",
+      "name": "Send a message2",
+      "webhookId": "84fd62fc-0b92-49ad-9178-92996935e76e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FvchTeNZGTPdfCTg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Booking Completed",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        416
+      ],
+      "id": "fd3964a1-8a2c-43d0-94ec-2fce18d25eb2",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        624
+      ],
+      "id": "b84eb74e-366d-4b79-aede-02dbab1478e0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4",
+          "mode": "list",
+          "cachedResultName": "TravelCustomers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        624
+      ],
+      "id": "22fa1c9c-9fbf-4755-be42-757603777f1e",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vMxC3qUPTrQlGI3k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "{{json.email",
+        "subject": "Travel Reminder",
+        "emailType": "text",
+        "message": "Hello,\n\nThis is a reminder that your trip is coming soon.\n\nPlease don't forget:\n\n* ID Proof\n* Tickets\n* Hotel Booking\n* Essential Medicines\n\nHave a safe and enjoyable journey!\n\nRegards,",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        624
+      ],
+      "id": "e9c50599-574d-493a-a6cb-67d592e2b5a0",
+      "name": "Send a message3",
+      "webhookId": "42ed79a5-a020-4645-baab-32afe4f08c2a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FvchTeNZGTPdfCTg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "feedback",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        768,
+        624
+      ],
+      "id": "8f4b3380-0047-4507-9b03-6cc17803e07e",
+      "name": "Webhook3",
+      "webhookId": "114fa9c1-b0fb-4f95-b94d-01472d4b2edd"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4",
+          "mode": "list",
+          "cachedResultName": "TravelCustomers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1y1d0h74sEi3EqFJwG-UXrJG_rUNOHmRzwBQSNqepAv4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "{( $json.name}} ",
+            "Rating": "={{ $json.rating }}",
+            "Feedback": "={{ $json.feedback}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interest",
+              "displayName": "Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Travel Date",
+              "displayName": "Travel Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Days",
+              "displayName": "Days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Destination",
+              "displayName": "Destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "itinerary",
+              "displayName": "itinerary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        992,
+        624
+      ],
+      "id": "483eceec-210c-4b2a-9d8f-130ffd86c822",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vMxC3qUPTrQlGI3k",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "OPEN AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OPEN AI": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5b40dd23-950f-4acf-a4e3-26b8b205d73e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7e33368347bcbae79e0b75bbca1254a74a20b04c9007a0c455bf0554c37add07"
+  },
+  "nodeGroups": [],
+  "id": "iSJewmwZ4QLnRFik",
+  "tags": []
+}
